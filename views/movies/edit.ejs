@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title }) %>
+
+<h2>Edycja: <%= movie.title %></h2>
+<%- include('_form', { action: `/movies/${movie.id}/edit`, submitLabel: 'Zapisz', genres, ratings, errors, values }) %>
+<p><a href="/movies/<%= movie.id %>">← anuluj</a></p>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title }) %>
+
+<h2><%= movie.title %></h2>
+<dl>
+  <dt>Id</dt><dd><%= movie.id %></dd>
+  <dt>Gatunek</dt><dd><%= movie.genre %></dd>
+  <dt>Rok</dt><dd><%= movie.year %></dd>
+  <dt>Ocena</dt><dd><%= movie.rating ?? 'bez oceny' %></dd>
+  <dt>Status</dt><dd><%= movie.watched ? 'obejrzany' : 'do obejrzenia' %></dd>
+</dl>
+<p><a href="/movies/<%= movie.id %>/edit">Edytuj</a> · <a href="/movies">← wróć do listy</a></p>
+
+<%- include('../partials/footer') %>

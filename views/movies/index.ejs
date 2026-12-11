@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title }) %>
+
+<!-- V – widok tylko wyświetla to, co dostał od kontrolera. Statystyki liczy MoviesService. -->
+<section class="stats">
+  <div><strong><%= stats.watched %>/<%= stats.total %></strong> obejrzanych (<%= stats.progress %>%)</div>
+  <div><strong><%= stats.recommended %></strong> polecanych</div>
+  <div>średnia ocen: <strong><%= stats.averageRating ?? '–' %></strong></div>
+</section>
+
+<section class="genres">
+  <% stats.byGenre.forEach(g => { %>
+    <span><%= g.genre %>: <strong><%= g.count %></strong></span>
+  <% }) %>
+</section>
+
+<form method="get" action="/movies" class="filter">
+  <label>Gatunek
+    <select name="genre">
+      <option value="">wszystkie</option>
+      <% genres.forEach(g => { %>
+        <option value="<%= g %>" <%= filter === g ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+  </label>
+  <button>Filtruj</button>
+</form>
+
+<% if (movies.length === 0) { %>
+  <p>Brak filmów.</p>
+<% } else { %>
+  <ul class="items">
+    <% movies.forEach(movie => { %>
+      <li class="<%= movie.watched ? 'done' : '' %>">
+        <a href="/movies/<%= movie.id %>"><%= movie.title %></a>
+        <span class="meta"><%= movie.genre %>, <%= movie.year %></span>
+        <span class="grade"><%= movie.rating ?? 'bez oceny' %></span>
+        <form method="post" action="/movies/<%= movie.id %>/toggle">
+          <button><%= movie.watched ? 'Nieobejrzany' : 'Obejrzany' %></button>
+        </form>
+        <form method="post" action="/movies/<%= movie.id %>/delete">
+          <button class="danger">Usuń</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<h2>Nowy film</h2>
+<%- include('_form', { action: '/movies', submitLabel: 'Dodaj', genres, ratings, errors, values }) %>
+
+<%- include('../partials/footer') %>

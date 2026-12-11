@@ -1,0 +1,33 @@
+<!-- V – formularz z gotowymi listami z Modelu (genres, ratings). Widok nie wymyśla wartości. -->
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+  </ul>
+<% } %>
+<form method="post" action="<%= action %>" class="new-item">
+  <label>Tytuł
+    <input name="title" value="<%= values.title ?? '' %>">
+  </label>
+  <label>Gatunek
+    <select name="genre">
+      <% genres.forEach(g => { %>
+        <option value="<%= g %>" <%= values.genre === g ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Rok
+    <input name="year" type="number" value="<%= values.year ?? '' %>">
+  </label>
+  <label>Ocena
+    <select name="rating">
+      <option value="">bez oceny</option>
+      <% ratings.forEach(r => { %>
+        <option value="<%= r %>" <%= String(values.rating) === String(r) ? 'selected' : '' %>><%= r %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="watched" <%= values.watched ? 'checked' : '' %>> obejrzany
+  </label>
+  <button><%= submitLabel %></button>
+</form>
